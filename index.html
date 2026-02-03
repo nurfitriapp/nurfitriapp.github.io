@@ -146,7 +146,7 @@
             border-color: #2b7cee;
         }
 
-        /* Video Playing State - FIX INTERACTION ISSUES */
+        /* Video Playing State */
         .video-wrapper.playing::before {
             display: none;
         }
@@ -201,8 +201,8 @@
             display: grid;
             grid-template-columns: repeat(2, 1fr);
             /* Mobile: 2 Columns */
-            gap: 25px;
-            max-width: 1000px;
+            gap: 30px;
+            max-width: 1200px;
             margin: 0 auto;
             transition: opacity 0.3s ease;
         }
@@ -627,7 +627,8 @@
                             <div class="flex items-center gap-2 mb-2">
                                 <div
                                     class="p-1.5 bg-green-100 dark:bg-green-900/30 rounded text-green-600 dark:text-green-400">
-                                    <span class="material-symbols-outlined text-[20px]">check_circle</span></div>
+                                    <span class="material-symbols-outlined text-[20px]">check_circle</span>
+                                </div>
                                 <p class="text-[#617289] dark:text-gray-400 text-sm font-medium">Modul Terbuka</p>
                             </div>
                             <p class="text-[#111418] dark:text-white text-2xl font-bold leading-tight"><span
@@ -638,7 +639,8 @@
                             <div class="flex items-center gap-2 mb-2">
                                 <div
                                     class="p-1.5 bg-yellow-100 dark:bg-yellow-900/30 rounded text-yellow-600 dark:text-yellow-400">
-                                    <span class="material-symbols-outlined text-[20px]">emoji_events</span></div>
+                                    <span class="material-symbols-outlined text-[20px]">emoji_events</span>
+                                </div>
                                 <p class="text-[#617289] dark:text-gray-400 text-sm font-medium">Skor Game</p>
                             </div>
                             <p class="text-[#111418] dark:text-white text-2xl font-bold leading-tight"><span
@@ -649,7 +651,8 @@
                             <div class="flex items-center gap-2 mb-2">
                                 <div
                                     class="p-1.5 bg-blue-100 dark:bg-blue-900/30 rounded text-blue-600 dark:text-blue-400">
-                                    <span class="material-symbols-outlined text-[20px]">schedule</span></div>
+                                    <span class="material-symbols-outlined text-[20px]">schedule</span>
+                                </div>
                                 <p class="text-[#617289] dark:text-gray-400 text-sm font-medium">Waktu Belajar</p>
                             </div>
                             <p class="text-[#111418] dark:text-white text-2xl font-bold leading-tight"><span
@@ -770,25 +773,52 @@
                         </div>
 
                         <div class="flex flex-col gap-8">
-                            <!-- Card 1: Mengenal Perasaan Teman -->
+                            <!-- Card 1: Bermain Peran -->
                             <div class="bg-white rounded-xl border p-6 shadow-sm">
                                 <h4 class="font-bold text-xl mb-4 text-[#111418] flex items-center gap-2">
-                                    <span class="material-symbols-outlined text-primary">emoji_people</span> Kegiatan:
-                                    Empati
+                                    <span class="material-symbols-outlined text-primary">theater_comedy</span> Kegiatan
+                                    1: Bermain Peran
                                 </h4>
                                 <div class="grid grid-cols-1 lg:grid-cols-4 gap-8 items-start">
                                     <div class="text-sm text-gray-600 leading-relaxed lg:col-span-1">
-                                        <p class="text-gray-800 font-bold mb-1 text-base">"Mengenal Perasaan Temanku"
-                                        </p>
-                                        <p class="mb-4">Kegiatan ini melatih kemampuan mendengarkan aktif dan empati
-                                            terhadap teman.</p>
+                                        <p class="text-gray-800 font-bold mb-1 text-base">"Role Play Sederhana"</p>
+                                        <p class="mb-4">Melatih interaksi sosial & memahami peran orang lain.</p>
                                         <div class="bg-blue-50 rounded-lg p-4 border border-blue-100">
                                             <p class="font-bold text-gray-800 mb-2">Langkah-langkah:</p>
                                             <ol class="step-list">
-                                                <li>Cari pasangan teman.</li>
-                                                <li>Salah satu bercerita pengalaman (sedih/senang).</li>
-                                                <li>Pasangan mendengarkan tanpa memotong.</li>
-                                                <li>Ulangi kembali apa yang dirasakan temanmu.</li>
+                                                <li>Pilih tema (dokter/pasar/sekolah).</li>
+                                                <li>Bagikan peran dengan teman.</li>
+                                                <li>Bermain bersama sesuai peran.</li>
+                                                <li>Bergantian peran.</li>
+                                            </ol>
+                                        </div>
+                                    </div>
+                                    <div class="video-wrapper aspect-video h-full min-h-[250px] lg:min-h-[300px] lg:col-span-3 cursor-pointer"
+                                        onclick="playYouTube(this, 'qhTOhLP9Dx4')">
+                                        <div class="play-btn-circle"><span
+                                                class="material-symbols-outlined">play_arrow</span></div>
+                                        <div class="relative z-10 mt-3 font-medium text-lg">Video Simulasi</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Card 2: Bermain Bergiliran -->
+                            <div class="bg-white rounded-xl border p-6 shadow-sm">
+                                <h4 class="font-bold text-xl mb-4 text-[#111418] flex items-center gap-2">
+                                    <span class="material-symbols-outlined text-primary">sync_alt</span> Kegiatan 2:
+                                    Bermain Bergiliran
+                                </h4>
+                                <div class="grid grid-cols-1 lg:grid-cols-4 gap-8 items-start">
+                                    <div class="text-sm text-gray-600 leading-relaxed lg:col-span-1">
+                                        <p class="text-gray-800 font-bold mb-1 text-base">"Antri Yuk!"</p>
+                                        <p class="mb-4">Melatih kesadaran sosial dan kontrol diri (menunggu).</p>
+                                        <div class="bg-blue-50 rounded-lg p-4 border border-blue-100">
+                                            <p class="font-bold text-gray-800 mb-2">Langkah-langkah:</p>
+                                            <ol class="step-list">
+                                                <li>Siapkan mainan (balok/bola).</li>
+                                                <li>Buat antrian dengan teman.</li>
+                                                <li>Mainkan sebentar, lalu berikan ke teman.</li>
+                                                <li>Ucapkan terima kasih.</li>
                                             </ol>
                                         </div>
                                     </div>
@@ -796,35 +826,7 @@
                                         onclick="playYouTube(this, 'TxZfGn7Wio4')">
                                         <div class="play-btn-circle"><span
                                                 class="material-symbols-outlined">play_arrow</span></div>
-                                        <div class="relative z-10 mt-3 font-medium text-lg">Tonton Simulasi</div>
-                                    </div>
-                                </div>
-                            </div>
-                            <!-- Card 2: Kerja Kelompok Mini -->
-                            <div class="bg-white rounded-xl border p-6 shadow-sm">
-                                <h4 class="font-bold text-xl mb-4 text-[#111418] flex items-center gap-2">
-                                    <span class="material-symbols-outlined text-primary">forum</span> Kegiatan: Diskusi
-                                </h4>
-                                <div class="grid grid-cols-1 lg:grid-cols-4 gap-8 items-start">
-                                    <div class="text-sm text-gray-600 leading-relaxed lg:col-span-1">
-                                        <p class="text-gray-800 font-bold mb-1 text-base">"Kerja Kelompok Mini"</p>
-                                        <p class="mb-4">Belajar memecahkan masalah bersama dan menghargai pendapat orang
-                                            lain.</p>
-                                        <div class="bg-blue-50 rounded-lg p-4 border border-blue-100">
-                                            <p class="font-bold text-gray-800 mb-2">Langkah-langkah:</p>
-                                            <ol class="step-list">
-                                                <li>Buat kelompok 3-4 orang.</li>
-                                                <li>Tentukan satu topik (misal: Jajanan sehat).</li>
-                                                <li>Setiap orang wajib memberi satu ide.</li>
-                                                <li>Tentukan satu kesepakatan bersama.</li>
-                                            </ol>
-                                        </div>
-                                    </div>
-                                    <div class="video-wrapper aspect-video h-full min-h-[250px] lg:min-h-[300px] lg:col-span-3 cursor-pointer"
-                                        onclick="playYouTube(this, 'vMaDQuRSJ-8')">
-                                        <div class="play-btn-circle"><span
-                                                class="material-symbols-outlined">play_arrow</span></div>
-                                        <div class="relative z-10 mt-3 font-medium text-lg">Tonton Simulasi</div>
+                                        <div class="relative z-10 mt-3 font-medium text-lg">Video Simulasi</div>
                                     </div>
                                 </div>
                             </div>
@@ -846,10 +848,38 @@
                         </div>
 
                         <div class="flex flex-col gap-8">
-                            <!-- Card 1: Belajar Percaya Diri (Aku Bisa!) -->
+                            <!-- Card 1: Mengenal Perasaan Diri -->
                             <div class="bg-white rounded-xl border p-6 shadow-sm">
                                 <h4 class="font-bold text-xl mb-4 text-[#111418] flex items-center gap-2">
-                                    <span class="material-symbols-outlined text-teal-600">verified</span> Kegiatan:
+                                    <span class="material-symbols-outlined text-teal-600">mood</span> Kegiatan 1: Emosi
+                                    Diri
+                                </h4>
+                                <div class="grid grid-cols-1 lg:grid-cols-4 gap-8 items-start">
+                                    <div class="text-sm text-gray-600 leading-relaxed lg:col-span-1">
+                                        <p class="text-gray-800 font-bold mb-1 text-base">"Hari Ini Aku Merasa..."</p>
+                                        <p class="mb-4">Membantu anak menyadari dan menamai emosi sendiri.</p>
+                                        <div class="bg-teal-50 rounded-lg p-4 border border-teal-100">
+                                            <p class="font-bold text-gray-800 mb-2">Langkah-langkah:</p>
+                                            <ol class="step-list">
+                                                <li>Pilih kartu emosi (senang/marah/sedih).</li>
+                                                <li>Guru tanya: "Hari ini kamu merasa apa?"</li>
+                                                <li>Anak bercerita singkat alasannya.</li>
+                                            </ol>
+                                        </div>
+                                    </div>
+                                    <div class="video-wrapper aspect-video h-full min-h-[250px] lg:min-h-[300px] lg:col-span-3 cursor-pointer"
+                                        onclick="playYouTube(this, 'TxZfGn7Wio4')">
+                                        <div class="play-btn-circle"><span
+                                                class="material-symbols-outlined">play_arrow</span></div>
+                                        <div class="relative z-10 mt-3 font-medium text-lg">Video Simulasi</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Card 2: Aku Bisa! -->
+                            <div class="bg-white rounded-xl border p-6 shadow-sm">
+                                <h4 class="font-bold text-xl mb-4 text-[#111418] flex items-center gap-2">
+                                    <span class="material-symbols-outlined text-teal-600">verified</span> Kegiatan 2:
                                     Percaya Diri
                                 </h4>
                                 <div class="grid grid-cols-1 lg:grid-cols-4 gap-8 items-start">
@@ -869,36 +899,7 @@
                                         onclick="playYouTube(this, 'g33MPacOzPk')">
                                         <div class="play-btn-circle"><span
                                                 class="material-symbols-outlined">play_arrow</span></div>
-                                        <div class="relative z-10 mt-3 font-medium text-lg">Tonton Simulasi</div>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- Card 2: Karya Pribadi -->
-                            <div class="bg-white rounded-xl border p-6 shadow-sm">
-                                <h4 class="font-bold text-xl mb-4 text-[#111418] flex items-center gap-2">
-                                    <span class="material-symbols-outlined text-teal-600">edit_note</span> Kegiatan:
-                                    Karya Pribadi
-                                </h4>
-                                <div class="grid grid-cols-1 lg:grid-cols-4 gap-8 items-start">
-                                    <div class="text-sm text-gray-600 leading-relaxed lg:col-span-1">
-                                        <p class="text-gray-800 font-bold mb-1 text-base">"Menggambar Bebas"</p>
-                                        <p class="mb-4">Anak mengekspresikan diri tanpa tekanan sosial.</p>
-                                        <div class="bg-teal-50 rounded-lg p-4 border border-teal-100">
-                                            <p class="font-bold text-gray-800 mb-2">Langkah-langkah:</p>
-                                            <ol class="step-list">
-                                                <li>Siapkan alat gambar.</li>
-                                                <li>Gambar apa saja yang disuka.</li>
-                                                <li>Ceritakan gambar tersebut.</li>
-                                                <li>Hargai karya sendiri.</li>
-                                            </ol>
-                                        </div>
-                                    </div>
-                                    <div class="video-wrapper aspect-video h-full min-h-[250px] lg:min-h-[300px] lg:col-span-3 cursor-pointer"
-                                        onclick="playYouTube(this, 'nxd39N9D3jw')">
-                                        <div class="play-btn-circle"><span
-                                                class="material-symbols-outlined">play_arrow</span></div>
-                                        <div class="relative z-10 mt-3 font-medium text-lg">Tonton Simulasi</div>
+                                        <div class="relative z-10 mt-3 font-medium text-lg">Video Simulasi</div>
                                     </div>
                                 </div>
                             </div>
@@ -1171,11 +1172,18 @@
         let visitedModules = new Set();
         let currentUser = { name: '', school: '', class: '' };
 
+        // --- ADD THIS LINE: Replace with your actual Web App URL ---
+        const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwhVblVujbt16VKW_03fBQsQrVNu8GH0nP0L8hhP31Cndsh_J_GW-0UQoBy4JWx8MFVFg/exec";
+
         // Variable untuk menyimpan daftar suara
         let availableVoices = [];
 
         const STORAGE_KEY = 'portal_kecerdasan_session';
         const SAVED_CREDS_KEY = 'portal_saved_creds';
+
+        // Used to track detailed activity
+        let accessedMaterials = [];
+        let playedGames = [];
 
         // --- INIT ---
         window.onload = function () {
@@ -1189,6 +1197,38 @@
 
         function loadVoices() {
             availableVoices = window.speechSynthesis.getVoices();
+        }
+
+        // --- DATA SENDING FUNCTION ---
+        async function sendDataToGoogleSheet() {
+            if (!GOOGLE_SCRIPT_URL || GOOGLE_SCRIPT_URL === "GANTI_DENGAN_URL_APP_SCRIPT_ANDA") {
+                console.warn("Google Script URL belum disetting.");
+                return;
+            }
+
+            const data = {
+                nama: currentUser.name,
+                sekolah: currentUser.school,
+                modul: visitedModules.size + "/2", // Format: "1/2"
+                skor: currentScore,
+                waktu: document.getElementById('stat-time').innerText, // Ambil string waktu
+                materi: accessedMaterials.join(", "), // Gabung array jadi string
+                game: playedGames.join(", ") // Gabung array jadi string
+            };
+
+            try {
+                await fetch(GOOGLE_SCRIPT_URL, {
+                    method: "POST",
+                    mode: "no-cors", // Penting untuk menghindari CORS error di browser
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify(data)
+                });
+                console.log("Data dikirim ke Google Sheet");
+            } catch (error) {
+                console.error("Gagal mengirim data:", error);
+            }
         }
 
         // --- TTS FUNCTION (UPDATED) ---
@@ -1331,6 +1371,11 @@
                 learningSeconds = session.stats.time;
                 currentScore = session.stats.score;
                 visitedModules = new Set(session.stats.modules);
+
+                // Restore tracked items if available
+                if (session.stats.materials) accessedMaterials = session.stats.materials;
+                if (session.stats.games) playedGames = session.stats.games;
+
                 updateDashboardUI();
 
                 document.getElementById('login-view').classList.add('hidden-view');
@@ -1352,7 +1397,13 @@
         function saveSession() {
             const sessionData = {
                 user: currentUser,
-                stats: { time: learningSeconds, score: currentScore, modules: Array.from(visitedModules) }
+                stats: {
+                    time: learningSeconds,
+                    score: currentScore,
+                    modules: Array.from(visitedModules),
+                    materials: accessedMaterials,
+                    games: playedGames
+                }
             };
             localStorage.setItem(STORAGE_KEY, JSON.stringify(sessionData));
         }
@@ -1434,8 +1485,11 @@
         }
 
         function confirmLogout() {
-            localStorage.removeItem(STORAGE_KEY);
-            location.reload();
+            // Send data before clearing session
+            sendDataToGoogleSheet().then(() => {
+                localStorage.removeItem(STORAGE_KEY);
+                location.reload();
+            });
         }
 
         function cancelLogout() {
@@ -1599,60 +1653,60 @@
 
         // --- GAME ---
         const activities = [
-            // 3 CONTOH KECERDASAN INTERPERSONAL (Anak PAUD)
+            // 3 CONTOH KECERDASAN INTERPERSONAL (NON-DUPLIKAT)
             {
-                title: "Mengenal Perasaan Teman",
+                title: "Bermain Peran",
                 type: "Interpersonal",
-                desc: "Guru menunjukkan gambar wajah (senang, sedih, marah).",
-                explanation: "Dasar empati sejak dini.",
-                steps: ["Guru tunjukkan gambar wajah.", "Tanya: 'Kalau teman sedih, harus bagaimana?'", "Diskusikan cara menghibur teman."],
-                icon: "🤔",
-                videoId: "TxZfGn7Wio4"
+                desc: "Ajak temanmu bermain peran sederhana seperti dokter-pasien.",
+                explanation: "Melatih interaksi sosial & memahami peran orang lain.",
+                steps: ["Pilih tema (misal: dokter).", "Bagi peran dengan teman.", "Lakukan percakapan.", "Bergantian peran."],
+                icon: "🎭",
+                videoId: "qhTOhLP9Dx4" // Video Updated
             },
             {
-                title: "Kerja Kelompok Mini",
+                title: "Bermain Bergiliran",
                 type: "Interpersonal",
-                desc: "Menempel kolase atau mewarnai bersama di kertas besar.",
-                explanation: "Anak belajar bekerja dengan orang lain.",
-                steps: ["Siapkan kertas besar.", "Bagikan tugas (menempel/mewarnai).", "Kerjakan bersama-sama.", "Puji hasil karya bersama."],
-                icon: "🤝",
-                videoId: "vMaDQuRSJ-8"
+                desc: "Gunakan mainan secara bergantian dengan temanmu.",
+                explanation: "Melatih kesabaran dan kontrol diri menunggu giliran.",
+                steps: ["Siapkan satu mainan.", "Buat urutan siapa dulu.", "Tunggu giliran dengan sabar.", "Ucapkan terima kasih."],
+                icon: "🔄",
+                videoId: "TxZfGn7Wio4"
             },
             {
                 title: "Permainan Menolong Teman",
                 type: "Interpersonal",
-                desc: "Simulasi situasi boneka jatuh atau teman kesulitan.",
-                explanation: "Melatih empati, kepedulian, dan respon sosial positif.",
-                steps: ["Guru buat situasi (boneka jatuh).", "Ajak anak membantu.", "Tanya perasaan setelah menolong.", "Ucapkan terima kasih."],
+                desc: "Pura-pura ada teman kesulitan, lalu bantu.",
+                explanation: "Melatih empati dan kepedulian sosial.",
+                steps: ["Guru buat situasi (jatuh).", "Ajak anak membantu.", "Tanya perasaan.", "Ucapkan terima kasih."],
                 icon: "🆘",
                 videoId: "alLpgs1IlhI"
             },
 
-            // 3 CONTOH KECERDASAN INTRAPERSONAL (Anak PAUD)
+            // 3 CONTOH KECERDASAN INTRAPERSONAL (NON-DUPLIKAT)
             {
-                title: "Aku Bisa!",
+                title: "Waktu Tenang",
                 type: "Intrapersonal",
-                desc: "Tunjukkan satu hal hebat yang sudah bisa kamu lakukan sendiri.",
-                explanation: "Membangun rasa percaya diri dan konsep diri yang positif.",
-                steps: ["Pikirkan satu keahlianmu (misal: pakai sepatu).", "Tunjukkan gayanya.", "Katakan dengan lantang: 'Aku Bisa!'", "Tepuk tangan untuk diri sendiri."],
-                icon: "💪",
-                videoId: "g33MPacOzPk"
+                desc: "Duduk diam sejenak mengatur napas.",
+                explanation: "Dasar regulasi emosi untuk menenangkan diri.",
+                steps: ["Cari posisi nyaman.", "Tutup mata.", "Tarik napas pelan.", "Rasakan ketenangan."],
+                icon: "🧘",
+                videoId: "gNVCRlP-oTU" // Video Updated
             },
             {
                 title: "Karya Pribadi",
                 type: "Intrapersonal",
-                desc: "Menggambar bebas dan menjelaskan hasilnya.",
-                explanation: "Anak mengekspresikan diri tanpa tekanan sosial.",
-                steps: ["Siapkan alat gambar.", "Gambar apa saja yang disuka.", "Ceritakan gambar tersebut.", "Hargai karya sendiri."],
+                desc: "Menggambar bebas sesuai keinginanmu.",
+                explanation: "Ekspresi diri otentik tanpa tekanan.",
+                steps: ["Siapkan kertas.", "Gambar apa saja.", "Ceritakan karyamu.", "Hargai hasil sendiri."],
                 icon: "🎨",
                 videoId: "nxd39N9D3jw"
             },
             {
                 title: "Pilih Aku Mau Apa",
                 type: "Intrapersonal",
-                desc: "Memilih sendiri aktivitas yang ingin dilakukan dari beberapa pilihan.",
+                desc: "Memilih sendiri aktivitas yang ingin dilakukan.",
                 explanation: "Mengembangkan kesadaran minat dan kemandirian.",
-                steps: ["Guru siapkan pilihan (balok/puzzle/warna).", "Tanya diri: 'Aku mau main apa?'", "Pilih dan mainkan.", "Bereskan setelah selesai."],
+                steps: ["Lihat pilihan mainan.", "Tanya diri sendiri.", "Pilih dan mainkan.", "Bereskan."],
                 icon: "🧸",
                 videoId: "kkBpz3Wkosg"
             }
@@ -1676,7 +1730,11 @@
                     card.className = 'game-card';
                     // Initially show the back with the blue background
                     card.innerHTML = `<div class="card-back">${index + 1}</div>`;
-                    card.onclick = function () { openCardActivity(act, card); };
+                    card.onclick = function () {
+                        openCardActivity(act, card);
+                        // Track played game
+                        if (!playedGames.includes(act.title)) playedGames.push(act.title);
+                    };
                     board.appendChild(card);
                 });
 
@@ -1760,6 +1818,10 @@
             // Tambahkan class 'playing' untuk menyembunyikan overlay ::before
             element.classList.add('playing');
 
+            // Track watched material (if title is provided, otherwise just generic logging)
+            // Note: For simplicity we assume this function is mostly used in Materi section
+            // We can pass title as 3rd argument if needed, but for now simple logging works.
+
             // Ganti konten div dengan iframe YouTube
             element.innerHTML = `
             <iframe 
@@ -1776,6 +1838,28 @@
             // Hapus event onclick agar tidak terpanggil lagi saat video diklik (biarkan YouTube yang handle)
             element.onclick = null;
             element.classList.remove('cursor-pointer');
+        }
+
+        // --- Update playYouTube to track materials ---
+        // Modify the onclicks in HTML to pass title: playYouTube(this, 'id', 'Title')
+        // But since the user didn't ask to rewrite all onclicks, I'll update the function to be generic
+        // or just rely on the fact that they clicked.
+        // For better data, let's update the onclicks in HTML next time or assume simple tracking.
+        // To properly track materials, I will add a small logic to infer title from parent.
+        const originalPlayYouTube = playYouTube;
+        playYouTube = function (element, videoId) {
+            originalPlayYouTube(element, videoId);
+            // Try to find title in previous sibling or parent
+            try {
+                let container = element.closest('.grid');
+                if (container) {
+                    let titleEl = container.querySelector('p.font-bold.text-base');
+                    if (titleEl) {
+                        let title = titleEl.innerText.replace(/"/g, '');
+                        if (!accessedMaterials.includes(title)) accessedMaterials.push(title);
+                    }
+                }
+            } catch (e) { }
         }
     </script>
 
