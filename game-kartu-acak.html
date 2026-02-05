@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game Kartu Acak - Tebak Kata PAUD</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            overflow-y: auto;
+            padding: 0;
+            margin: 0;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            min-height: 100vh;
+        }
+
+        /* Portal Header (New) */
+        .portal-header {
+            background: rgba(255, 255, 255, 0.98);
+            padding: 16px 20px;
+            border-radius: 20px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            backdrop-filter: blur(10px);
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .header-icon {
+            font-size: 32px;
+            color: #2b7cee;
+        }
+
+        .header-text {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .header-title {
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: #1a1a1a;
+            margin: 0;
+            line-height: 1.2;
+        }
+
+        .header-subtitle {
+            font-size: 0.65rem;
+            color: #6b7280;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+            margin: 0;
+        }
+
+        .header-right {
+            display: flex;
+            gap: 8px;
+        }
+
+        .icon-btn {
+            background: rgba(43, 124, 238, 0.1);
+            color: #2b7cee;
+            border: none;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .icon-btn:hover {
+            background: rgba(43, 124, 238, 0.2);
+            transform: scale(1.05);
+        }
+
+        .icon-btn .material-symbols-outlined {
+            font-size: 24px;
+        }
+
+        /* Game Title Section */
+        .game-title-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 15px 20px;
+            border-radius: 15px;
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.3);
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .game-title-section h2 {
+            color: white;
+            font-size: 1.4rem;
+            font-weight: bold;
+            margin: 0;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Header (Old - Keep for compatibility) */
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 15px 20px;
+            border-radius: 20px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .header h1 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.8rem;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            text-align: left;
+            line-height: 1.2;
+        }
+
+        .back-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .back-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+        }
+
+        /* Game Info */
+        .game-info {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 20px;
+            border-radius: 20px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .info-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 15px;
+            border-radius: 15px;
+            text-align: center;
+            color: white;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .info-label {
+            font-size: 0.85rem;
+            opacity: 0.9;
+            margin-bottom: 8px;
+        }
+
+        .info-value {
+            font-size: 1.8rem;
+            font-weight: 900;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Card Grid */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(8, 1fr);
+            gap: 12px;
+            width: 100%;
+            max-width: 1350px;
+            margin: 0 auto;
+            padding: 0 10px;
+            box-sizing: border-box;
+        }
+
+        .memory-card {
+            width: 100%;
+            aspect-ratio: 3/4;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.5s;
+            cursor: pointer;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            box-sizing: border-box;
+        }
+
+        .memory-card.flip {
+            transform: rotateY(180deg);
+        }
+
+        .card-face {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 15px;
+            backface-visibility: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 10px;
+            font-weight: bold;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .card-front {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .card-front::before {
+            content: '🎴';
+            font-size: 3rem;
+        }
+
+        .card-back {
+            background: white;
+            color: #333;
+            transform: rotateY(180deg);
+        }
+
+        .card-back-icon {
+            font-size: 2.2rem;
+            margin-bottom: 6px;
+        }
+
+        .card-back-text {
+            font-size: 0.9rem;
+            text-align: center;
+            word-wrap: break-word;
+            font-weight: 600;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            padding: 20px;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 40px;
+            border-radius: 25px;
+            text-align: center;
+            max-width: 500px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            animation: popIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        @keyframes popIn {
+            0% {
+                transform: scale(0.5);
+                opacity: 0;
+            }
+
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .modal-content h2 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .modal-content p {
+            font-size: 1.2rem;
+            margin-bottom: 25px;
+            color: #666;
+        }
+
+        .modal-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 35px;
+            border-radius: 15px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+            margin: 0 10px;
+        }
+
+        .modal-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .card-grid {
+                grid-template-columns: repeat(4, 1fr);
+                gap: 8px;
+            }
+
+            .header h1 {
+                font-size: 1.3rem;
+            }
+
+            .card-front::before {
+                font-size: 2.2rem;
+            }
+
+            .card-back-icon {
+                font-size: 1.6rem;
+            }
+
+            .card-back-text {
+                font-size: 0.7rem;
+                font-weight: 600;
+            }
+        }
+
+        /* Score Popup */
+        .score-popup {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px 50px;
+            border-radius: 20px;
+            font-size: 2rem;
+            font-weight: bold;
+            z-index: 10000;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            animation: popupBounce 0.6s ease forwards;
+            text-align: center;
+        }
+
+        @keyframes popupBounce {
+            0% {
+                transform: translate(-50%, -50%) scale(0);
+            }
+
+            50% {
+                transform: translate(-50%, -50%) scale(1.1);
+            }
+
+            100% {
+                transform: translate(-50%, -50%) scale(1);
+            }
+        }
+
+        .score-popup.hide {
+            animation: popupFadeOut 0.3s ease forwards;
+        }
+
+        @keyframes popupFadeOut {
+            to {
+                transform: translate(-50%, -50%) scale(0);
+                opacity: 0;
+            }
+        }
+
+        .score-popup-points {
+            font-size: 3rem;
+            color: #ffd700;
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+        }
+
+        @media (max-width: 480px) {
+            .card-grid {
+                grid-template-columns: repeat(4, 1fr);
+                gap: 6px;
+            }
+
+            .info-value {
+                font-size: 1.5rem;
+            }
+
+            .card-front::before {
+                font-size: 2rem;
+            }
+
+            .card-back-icon {
+                font-size: 1.5rem;
+            }
+
+            .card-back-text {
+                font-size: 0.65rem;
+                font-weight: 600;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <!-- Header Baru -->
+        <div class="portal-header">
+            <div class="header-left">
+                <span class="material-symbols-outlined header-icon">school</span>
+                <div class="header-text">
+                    <h1 class="header-title">Portal Belajar</h1>
+                    <p class="header-subtitle">Kecerdasan Majemuk</p>
+                </div>
+            </div>
+            <div class="header-right">
+                <button class="icon-btn" onclick="speakGameInstructions()" title="Dengarkan Panduan">
+                    <span class="material-symbols-outlined">volume_up</span>
+                </button>
+                <button class="icon-btn" onclick="goBack()" title="Kembali ke Menu">
+                    <span class="material-symbols-outlined">home</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Game Title -->
+        <div class="game-title-section">
+            <h2>🃏 Game Kartu Acak - Tebak Kata</h2>
+        </div>
+
+        <!-- Game Info -->
+        <div class="game-info">
+            <div class="info-card">
+                <div class="info-label">Kartu Cocok</div>
+                <div class="info-value" id="matches-display">0 / 8</div>
+            </div>
+            <div class="info-card">
+                <div class="info-label">Percobaan</div>
+                <div class="info-value" id="moves-display">0</div>
+            </div>
+            <div class="info-card">
+                <div class="info-label">Poin</div>
+                <div class="info-value" id="points-display">0</div>
+            </div>
+            <div class="info-card">
+                <div class="info-label">Waktu</div>
+                <div class="info-value" id="time-display">00:00</div>
+            </div>
+            <div class="info-card" onclick="shuffleCards()" style="cursor: pointer; transition: all 0.3s ease;"
+                onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+                <div class="info-label">Acak Kartu</div>
+                <div class="info-value">🔀</div>
+            </div>
+        </div>
+
+        <!-- Card Grid -->
+        <div class="card-grid" id="card-grid">
+            <!-- Cards will be generated here -->
+        </div>
+
+        <!-- Score Popup -->
+        <div class="score-popup" id="score-popup" style="display: none;">
+            <div>🎉 Selamat!</div>
+            <div class="score-popup-points">+10 Poin</div>
+        </div>
+    </div>
+
+    <!-- Win Modal -->
+    <div class="modal" id="win-modal">
+        <div class="modal-content">
+            <h2>🎉 Selamat!</h2>
+            <p id="win-message">Kamu berhasil mencocokkan semua kartu!</p>
+            <button class="modal-btn" onclick="restartGame()">Main Lagi</button>
+            <button class="modal-btn" onclick="goBack()"
+                style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">Menu Utama</button>
+        </div>
+    </div>
+
+    <script>
+        // ========================================
+        // GOOGLE APPS SCRIPT INTEGRATION
+        // ========================================
+        // GANTI URL INI dengan URL Apps Script Anda setelah deploy!
+        const GAME_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyXjzi0Hzj3EYlVY5hLepDCrApOpsTRlGxdyWI9pJiA3t6zR4vcMovz8K4Tajl_hUWJ/exec";
+
+        // Fungsi untuk mengirim skor ke Google Sheets
+        async function sendCardGameScore(matchedPairs, moves, elapsedSeconds) {
+            // Cek apakah URL sudah diganti
+            if (!GAME_SCRIPT_URL || GAME_SCRIPT_URL === "GANTI_DENGAN_URL_APPS_SCRIPT_ANDA") {
+                console.warn("⚠️ URL Apps Script belum diset. Data tidak dikirim.");
+                return;
+            }
+
+            // Ambil data user dari localStorage jika ada
+            let userName = "Anonymous";
+            let userSchool = "-";
+
+            try {
+                const sessionData = localStorage.getItem('portal_kecerdasan_session');
+                if (sessionData) {
+                    const session = JSON.parse(sessionData);
+                    userName = session.user.name || "Anonymous";
+                    userSchool = session.user.school || "-";
+                }
+            } catch (e) {
+                console.log("Tidak ada data user, menggunakan Anonymous");
+            }
+
+            // Format waktu
+            const minutes = Math.floor(elapsedSeconds / 60);
+            const seconds = elapsedSeconds % 60;
+            const waktu = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+
+            // Data yang akan dikirim
+            const data = {
+                nama: userName,
+                sekolah: userSchool,
+                gameType: "Game Kartu Acak - Tebak Kata",
+                kartuCocok: `${matchedPairs} / 8`,
+                percobaan: moves,
+                waktu: waktu
+            };
+
+            try {
+                await fetch(GAME_SCRIPT_URL, {
+                    method: "POST",
+                    mode: "no-cors",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(data)
+                });
+                console.log("✅ Skor game berhasil dikirim ke Google Sheets");
+                console.log("   Data:", data);
+            } catch (error) {
+                console.error("❌ Gagal mengirim skor:", error);
+            }
+        }
+
+        // ========================================
+        // GAME SCORE TRACKING (DASHBOARD INTEGRATION)
+        // ========================================
+        function getGameScore() {
+            return parseInt(localStorage.getItem('total_game_score') || '0');
+        }
+
+        function addGameScore(points) {
+            const current = getGameScore();
+            const newScore = current + points;
+            localStorage.setItem('total_game_score', newScore.toString());
+        }
+
+        // ========================================
+        // TEXT-TO-SPEECH SYSTEM
+        // ========================================
+        let currentSpeech = null;
+
+        // Fungsi untuk stop suara yang sedang berjalan
+        function stopCurrentSpeech() {
+            if (currentSpeech) {
+                window.speechSynthesis.cancel();
+                currentSpeech = null;
+            }
+        }
+
+        // Fungsi untuk speak dengan suara perempuan Indonesia
+        function speak(text) {
+            stopCurrentSpeech(); // Stop suara sebelumnya
+
+            currentSpeech = new SpeechSynthesisUtterance(text);
+            currentSpeech.lang = 'id-ID';
+            currentSpeech.rate = 0.9;
+            currentSpeech.pitch = 1.1;
+
+            // Coba cari suara perempuan Indonesia
+            const voices = window.speechSynthesis.getVoices();
+            const femaleIndonesian = voices.find(voice =>
+                voice.lang.includes('id') && voice.name.toLowerCase().includes('female')
+            ) || voices.find(voice => voice.lang.includes('id'));
+
+            if (femaleIndonesian) {
+                currentSpeech.voice = femaleIndonesian;
+            }
+
+            currentSpeech.onend = () => {
+                currentSpeech = null;
+            };
+
+            window.speechSynthesis.speak(currentSpeech);
+        }
+
+        // Fungsi untuk membaca instruksi game
+        function speakGameInstructions() {
+            speak("Selamat datang di Game Kartu Acak Tebak Kata. Temukan pasangan kartu yang sama dengan mengklik kartu. Jika benar, kamu akan mendapat 10 poin. Selamat bermain!");
+        }
+
+        // Fungsi untuk membaca nama kartu
+        function speakCardName(cardText) {
+            speak(cardText);
+        }
+
+        // Fungsi untuk membaca pesan sukses
+        function speakSuccess() {
+            speak("Selamat! Kamu mendapatkan poin 10");
+        }
+
+        // Fungsi untuk membaca pesan salah
+        function speakTryAgain() {
+            speak("Coba lagi");
+        }
+
+        // Load voices saat halaman dimuat
+        window.speechSynthesis.onvoiceschanged = () => {
+            window.speechSynthesis.getVoices();
+        };
+
+        // ========================================
+        // GAME CODE (EXISTING)
+        // ========================================
+        // Card data - 8 pairs = 16 cards
+        const cardData = [
+            { icon: '<img src="https://images2.imgbox.com/bb/86/qXPqZQd4_o.png" style="width: 100%; height: auto; max-width: 80px;">', text: 'MELUKIS LINGKUNGAN' },
+            { icon: '<img src="https://images2.imgbox.com/f9/06/RCOpGslq_o.png" style="width: 100%; height: auto; max-width: 80px;">', text: 'MERAYAKAN ULANG TAHUN' },
+            { icon: '<img src="https://images2.imgbox.com/06/e2/d5IiJpTM_o.png" style="width: 100%; height: auto; max-width: 80px;">', text: 'MENETAPKAN TUJUAN' },
+            { icon: '<img src="https://images2.imgbox.com/a6/00/kbHIMIKG_o.png" style="width: 100%; height: auto; max-width: 80px;">', text: 'JALAN SANTAI' },
+            { icon: '<img src="https://images2.imgbox.com/3a/bd/vvtI4JqQ_o.png" style="width: 100%; height: auto; max-width: 80px;">', text: 'BERTUKAR PENDAPAT' },
+            { icon: '<img src="https://images2.imgbox.com/75/ae/EQ2GaIik_o.png" style="width: 100%; height: auto; max-width: 80px;">', text: 'MEMECAHKAN MASALAH' },
+            { icon: '<img src="https://images2.imgbox.com/1b/2a/X6spX5e7_o.png" style="width: 100%; height: auto; max-width: 80px;">', text: 'BELAJAR KELOMPOK' },
+            { icon: '<img src="https://images2.imgbox.com/38/48/mG09ofCf_o.png" style="width: 100%; height: auto; max-width: 80px;">', text: 'SALING MEMBANTU' }
+        ];
+
+        // Game state
+        let gameState = {
+            cards: [],
+            flippedCards: [],
+            matchedPairs: 0,
+            moves: 0,
+            points: 0,
+            startTime: null,
+            timerInterval: null
+        };
+
+        // Initialize game
+        function initGame() {
+            // Create pairs and shuffle
+            const cards = [...cardData, ...cardData]
+                .map((card, index) => ({ ...card, id: index }))
+                .sort(() => Math.random() - 0.5);
+
+            gameState.cards = cards;
+            gameState.flippedCards = [];
+            gameState.matchedPairs = 0;
+            gameState.moves = 0;
+            gameState.points = 0;
+            gameState.startTime = Date.now();
+
+            // Start timer
+            if (gameState.timerInterval) {
+                clearInterval(gameState.timerInterval);
+            }
+            gameState.timerInterval = setInterval(updateTimer, 1000);
+
+            // Render cards
+            renderCards();
+            updateDisplay();
+        }
+
+        // Render cards
+        function renderCards() {
+            const grid = document.getElementById('card-grid');
+            grid.innerHTML = '';
+
+            gameState.cards.forEach((card, index) => {
+                const cardElement = document.createElement('div');
+                cardElement.className = 'memory-card';
+                cardElement.dataset.id = card.id;
+                cardElement.dataset.text = card.text;
+
+                const cardFront = document.createElement('div');
+                cardFront.className = 'card-face card-front';
+
+                const cardBack = document.createElement('div');
+                cardBack.className = 'card-face card-back';
+
+                const iconDiv = document.createElement('div');
+                iconDiv.className = 'card-back-icon';
+                iconDiv.innerHTML = card.icon;
+
+                const textDiv = document.createElement('div');
+                textDiv.className = 'card-back-text';
+                textDiv.textContent = card.text;
+
+                cardBack.appendChild(iconDiv);
+                cardBack.appendChild(textDiv);
+
+                cardElement.appendChild(cardFront);
+                cardElement.appendChild(cardBack);
+                cardElement.addEventListener('click', () => flipCard(cardElement));
+                grid.appendChild(cardElement);
+            });
+        }
+
+        // Flip card
+        function flipCard(cardElement) {
+            // Prevent flipping if already flipped or matched
+            if (cardElement.classList.contains('flip') || gameState.flippedCards.length >= 2) {
+                return;
+            }
+
+            cardElement.classList.add('flip');
+            gameState.flippedCards.push(cardElement);
+
+            // 🗣️ TTS: Baca nama kartu saat diklik
+            const cardText = cardElement.dataset.text;
+            speakCardName(cardText);
+
+            if (gameState.flippedCards.length === 2) {
+                gameState.moves++;
+                updateDisplay();
+                checkMatch();
+            }
+        }
+
+        // Check if cards match
+        function checkMatch() {
+            const [card1, card2] = gameState.flippedCards;
+            const text1 = card1.dataset.text;
+            const text2 = card2.dataset.text;
+
+            if (text1 === text2) {
+                // Match!
+                gameState.matchedPairs++;
+                gameState.points += 10;
+                gameState.flippedCards = [];
+                updateDisplay();
+
+                // Show popup
+                showScorePopup();
+
+                // ✅ LANGSUNG TAMBAH KE DASHBOARD
+                addGameScore(10);
+
+                // 🗣️ TTS: Pesan sukses
+                speakSuccess();
+
+                // Check if game is won
+                if (gameState.matchedPairs === cardData.length) {
+                    setTimeout(showWinModal, 500);
+                }
+            } else {
+                // No match - flip back
+                setTimeout(() => {
+                    card1.classList.remove('flip');
+                    card2.classList.remove('flip');
+                    gameState.flippedCards = [];
+                }, 1000);
+
+                // 🗣️ TTS: Pesan coba lagi
+                speakTryAgain();
+            }
+        }
+
+        // Update display
+        function updateDisplay() {
+            document.getElementById('matches-display').textContent = `${gameState.matchedPairs} / ${cardData.length}`;
+            document.getElementById('moves-display').textContent = gameState.moves;
+            document.getElementById('points-display').textContent = gameState.points;
+        }
+
+        // Update timer
+        function updateTimer() {
+            const elapsed = Math.floor((Date.now() - gameState.startTime) / 1000);
+            const minutes = Math.floor(elapsed / 60);
+            const seconds = elapsed % 60;
+            document.getElementById('time-display').textContent =
+                `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+        }
+
+        // Show score popup
+        function showScorePopup() {
+            const popup = document.getElementById('score-popup');
+            popup.style.display = 'block';
+            popup.classList.remove('hide');
+
+            // Auto hide after 1 second
+            setTimeout(() => {
+                popup.classList.add('hide');
+                setTimeout(() => {
+                    popup.style.display = 'none';
+                }, 300);
+            }, 1000);
+        }
+
+        // Show win modal
+        function showWinModal() {
+            clearInterval(gameState.timerInterval);
+            const elapsed = Math.floor((Date.now() - gameState.startTime) / 1000);
+            const minutes = Math.floor(elapsed / 60);
+            const seconds = elapsed % 60;
+
+            document.getElementById('win-message').textContent =
+                `Kamu berhasil dalam ${gameState.moves} percobaan dan waktu ${minutes}:${String(seconds).padStart(2, '0')}!`;
+
+            document.getElementById('win-modal').style.display = 'flex';
+
+            // ✅ KIRIM SKOR KE GOOGLE SHEETS
+            sendCardGameScore(gameState.matchedPairs, gameState.moves, elapsed);
+        }
+
+        // Restart game
+        function restartGame() {
+            document.getElementById('win-modal').style.display = 'none';
+            initGame();
+        }
+
+        // Shuffle cards
+        function shuffleCards() {
+            // Flip all cards back first
+            const allCards = document.querySelectorAll('.memory-card');
+            allCards.forEach(card => {
+                card.classList.remove('flip');
+            });
+
+            // Reset flipped cards array
+            gameState.flippedCards = [];
+
+            // Shuffle the cards array
+            gameState.cards = gameState.cards.sort(() => Math.random() - 0.5);
+
+            // Re-render the cards
+            setTimeout(() => {
+                renderCards();
+            }, 300);
+        }
+
+        // Go back
+        function goBack() {
+            window.location.href = 'index.html#game-pilihan';
+        }
+
+        // Start game on load
+        window.onload = () => {
+            // 🎁 BONUS: +10 poin untuk membuka game
+            addGameScore(10);
+            initGame();
+        };
+    </script>
+</body>
+
+</html>

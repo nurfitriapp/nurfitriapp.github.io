@@ -1,0 +1,1105 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game Balapan Mobil - Tebak Kata PAUD</title>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .container {
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            padding: 10px;
+            gap: 10px;
+        }
+
+        /* Portal Header (New) */
+        .portal-header {
+            background: rgba(255, 255, 255, 0.98);
+            padding: 12px 15px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 5px;
+            backdrop-filter: blur(10px);
+            width: 100%;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .header-icon {
+            font-size: 28px;
+            color: #2b7cee;
+        }
+
+        .header-text {
+            display: flex;
+            flex-direction: column;
+            gap: 1px;
+        }
+
+        .header-title {
+            font-size: 1rem;
+            font-weight: bold;
+            color: #1a1a1a;
+            margin: 0;
+            line-height: 1.1;
+        }
+
+        .header-subtitle {
+            font-size: 0.6rem;
+            color: #6b7280;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-weight: 600;
+            margin: 0;
+        }
+
+        .header-right {
+            display: flex;
+            gap: 8px;
+        }
+
+        .icon-btn {
+            background: rgba(43, 124, 238, 0.1);
+            color: #2b7cee;
+            border: none;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .icon-btn:hover {
+            background: rgba(43, 124, 238, 0.2);
+            transform: scale(1.05);
+        }
+
+        .icon-btn .material-symbols-outlined {
+            font-size: 20px;
+        }
+
+        .back-btn {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .back-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Game Info */
+        .game-info {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 10px 15px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+        }
+
+        .info-item {
+            text-align: center;
+        }
+
+        .info-label {
+            font-size: 0.8rem;
+            color: #666;
+            margin-bottom: 5px;
+        }
+
+        .info-value {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        /* Race Track */
+        .race-track {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 15px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .track {
+            width: 100%;
+            height: 180px;
+            background: linear-gradient(to bottom,
+                    #67B26F 0%,
+                    #67B26F 15%,
+                    #4a4a4a 15%,
+                    #4a4a4a 20%,
+                    #696969 20%,
+                    #696969 80%,
+                    #4a4a4a 80%,
+                    #4a4a4a 85%,
+                    #67B26F 85%,
+                    #67B26F 100%);
+            border-radius: 10px;
+            position: relative;
+            border: 3px solid #333;
+            box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Road markings */
+        .track::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: repeating-linear-gradient(to right,
+                    #FFF 0px,
+                    #FFF 30px,
+                    transparent 30px,
+                    transparent 50px);
+            transform: translateY(-50%);
+        }
+
+        .start-line,
+        .finish-line {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            width: 5px;
+        }
+
+        .start-line {
+            left: 10px;
+            background: repeating-linear-gradient(45deg,
+                    #fff,
+                    #fff 5px,
+                    #000 5px,
+                    #000 10px);
+        }
+
+        .finish-line {
+            right: 10px;
+            background: repeating-linear-gradient(45deg,
+                    #fff,
+                    #fff 5px,
+                    #000 5px,
+                    #000 10px);
+        }
+
+        .car {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%) scaleX(-1);
+            font-size: 3.5rem;
+            transition: left 0.5s ease;
+            filter: drop-shadow(2px 2px 4px rgba(0, 0, 0, 0.3));
+        }
+
+        /* Question Display */
+        .word-display {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 15px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            text-align: center;
+        }
+
+        .question-text {
+            font-size: 1rem;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 10px;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+        }
+
+        .question-image {
+            width: 200px;
+            height: auto;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            margin-bottom: 15px;
+        }
+
+        .attempts {
+            font-size: 0.9rem;
+            color: #f5576c;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        /* Answer Options */
+        .keyboard {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 15px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(8, minmax(60px, 1fr));
+            gap: 8px;
+            margin-bottom: 10px;
+            overflow-x: auto;
+            overflow-y: hidden;
+            cursor: grab;
+            padding-bottom: 5px;
+        }
+
+        .options-grid:active {
+            cursor: grabbing;
+        }
+
+        /* Scrollbar styling */
+        .options-grid::-webkit-scrollbar {
+            height: 8px;
+        }
+
+        .options-grid::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+
+        .options-grid::-webkit-scrollbar-thumb {
+            background: #667eea;
+            border-radius: 10px;
+        }
+
+        .options-grid::-webkit-scrollbar-thumb:hover {
+            background: #764ba2;
+        }
+
+        .option-card {
+            background: white;
+            border: 3px solid #667eea;
+            border-radius: 12px;
+            padding: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            aspect-ratio: 1 / 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .option-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+            border-color: #f093fb;
+        }
+
+        .option-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        .option-card .option-text {
+            font-size: 0.8rem;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .skip-btn {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+
+        .skip-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+            max-width: 400px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        .modal-content h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 2rem;
+        }
+
+        .modal-content p {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        .modal-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .modal-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Animations */
+        @keyframes speedBoost {
+
+            0%,
+            100% {
+                transform: translateY(-50%) scaleX(-1) scale(1);
+            }
+
+            50% {
+                transform: translateY(-50%) scaleX(-1) scale(1.2);
+            }
+        }
+
+        @keyframes slowDown {
+
+            0%,
+            100% {
+                transform: translateY(-50%) scaleX(-1) scale(1);
+            }
+
+            50% {
+                transform: translateY(-50%) scaleX(-1) scale(0.8);
+            }
+        }
+
+        .boost {
+            animation: speedBoost 0.5s ease;
+        }
+
+        .slow {
+            animation: slowDown 0.5s ease;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.2rem;
+            }
+
+            .question-text {
+                font-size: 0.9rem;
+            }
+
+            #question-text-display {
+                font-size: 1.2rem !important;
+            }
+
+            .options-grid {
+                grid-template-columns: repeat(4, minmax(60px, 1fr));
+                gap: 6px;
+            }
+
+            .option-card {
+                min-width: 60px;
+            }
+
+            .option-card .option-text {
+                font-size: 0.7rem;
+            }
+
+            .car {
+                font-size: 2.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .question-text {
+                font-size: 0.8rem;
+            }
+
+            #question-text-display {
+                font-size: 1rem !important;
+            }
+
+            .options-grid {
+                grid-template-columns: repeat(4, minmax(50px, 1fr));
+                gap: 5px;
+            }
+
+            .option-card {
+                padding: 5px;
+                min-width: 50px;
+            }
+
+            .option-card .option-text {
+                font-size: 0.65rem;
+            }
+        }
+
+        /* Score Popup */
+        .score-popup {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px 50px;
+            border-radius: 20px;
+            font-size: 2rem;
+            font-weight: bold;
+            z-index: 10000;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            animation: popupBounce 0.6s ease forwards;
+            text-align: center;
+        }
+
+        .score-popup.correct {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+        }
+
+        .score-popup.wrong {
+            background: linear-gradient(135deg, #eb3349 0%, #f45c43 100%);
+        }
+
+        @keyframes popupBounce {
+            0% {
+                transform: translate(-50%, -50%) scale(0);
+            }
+
+            50% {
+                transform: translate(-50%, -50%) scale(1.1);
+            }
+
+            100% {
+                transform: translate(-50%, -50%) scale(1);
+            }
+        }
+
+        .score-popup.hide {
+            animation: popupFadeOut 0.3s ease forwards;
+        }
+
+        @keyframes popupFadeOut {
+            to {
+                transform: translate(-50%, -50%) scale(0);
+                opacity: 0;
+            }
+        }
+
+        .score-popup-points {
+            font-size: 3rem;
+            color: #ffd700;
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <!-- Header Baru -->
+        <div class="portal-header">
+            <div class="header-left">
+                <span class="material-symbols-outlined header-icon">school</span>
+                <div class="header-text">
+                    <h1 class="header-title">Portal Belajar</h1>
+                    <p class="header-subtitle">Kecerdasan Majemuk</p>
+                </div>
+            </div>
+            <div class="header-right">
+                <button class="icon-btn" onclick="speakGameInstructions()" title="Dengarkan Panduan">
+                    <span class="material-symbols-outlined">volume_up</span>
+                </button>
+                <button class="icon-btn" onclick="goBack()" title="Kembali ke Menu">
+                    <span class="material-symbols-outlined">home</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Game Info -->
+        <div class="game-info">
+            <div class="info-item">
+                <div class="info-label">Waktu Tersisa</div>
+                <div class="info-value" id="time-display">10:00</div>
+            </div>
+            <div class="info-item">
+                <div class="info-label">Kata Terjawab</div>
+                <div class="info-value" id="score-display">0 / 8</div>
+            </div>
+            <div class="info-item">
+                <div class="info-label">Poin</div>
+                <div class="info-value" id="points-display">0</div>
+            </div>
+            <div class="info-item">
+                <div class="info-label">Percepatan</div>
+                <div class="info-value" id="boost-display">0 detik</div>
+            </div>
+        </div>
+
+        <!-- Race Track -->
+        <div class="race-track">
+            <div class="track">
+                <div class="start-line"></div>
+                <div class="finish-line"></div>
+                <div class="car" id="car">🚙</div>
+            </div>
+        </div>
+
+        <!-- Question Display -->
+        <div class="word-display">
+            <div class="question-text">Pilih gambar yang sesuai:</div>
+            <div id="question-text-display"
+                style="font-size: 1.8rem; font-weight: bold; color: #f5576c; margin-bottom: 15px;"></div>
+            <div class="attempts" id="attempts">Kesempatan: 3 / 3</div>
+        </div>
+
+        <!-- Answer Options -->
+        <div class="keyboard">
+            <div class="options-grid" id="options-grid">
+                <!-- Options will be generated here -->
+            </div>
+            <button class="skip-btn" onclick="skipWord()">⏭ Lewati Pertanyaan</button>
+        </div>
+    </div>
+
+    <!-- Game Over Modal -->
+    <div class="modal" id="game-over-modal">
+        <div class="modal-content">
+            <h2 id="modal-title">🏁 Permainan Selesai!</h2>
+            <p id="modal-message"></p>
+            <button class="modal-btn" onclick="restartGame()">Main Lagi</button>
+            <button class="modal-btn" onclick="goBack()"
+                style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); margin-left: 10px;">Menu
+                Utama</button>
+        </div>
+    </div>
+
+    <!-- Score Popup -->
+    <div class="score-popup" id="score-popup" style="display: none;">
+        <div id="popup-message">🎉 Benar!</div>
+        <div class="score-popup-points">+10 Poin</div>
+    </div>
+
+    <script>
+        // ========================================
+        // GOOGLE APPS SCRIPT INTEGRATION
+        // ========================================
+        // GANTI URL INI dengan URL Apps Script Anda setelah deploy!
+        const GAME_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyXjzi0Hzj3EYlVY5hLepDCrApOpsTRlGxdyWI9pJiA3t6zR4vcMovz8K4Tajl_hUWJ/exec";
+
+        // Fungsi untuk mengirim skor ke Google Sheets
+        async function sendRacingGameScore() {
+            // Cek apakah URL sudah diganti
+            if (!GAME_SCRIPT_URL || GAME_SCRIPT_URL === "GANTI_DENGAN_URL_APPS_SCRIPT_ANDA") {
+                console.warn("⚠️ URL Apps Script belum diset. Data tidak dikirim.");
+                return;
+            }
+
+            // Ambil data user dari localStorage jika ada
+            let userName = "Anonymous";
+            let userSchool = "-";
+
+            try {
+                const sessionData = localStorage.getItem('portal_kecerdasan_session');
+                if (sessionData) {
+                    const session = JSON.parse(sessionData);
+                    userName = session.user.name || "Anonymous";
+                    userSchool = session.user.school || "-";
+                }
+            } catch (e) {
+                console.log("Tidak ada data user, menggunakan Anonymous");
+            }
+
+            // Hitung waktu tersisa dan format
+            const timeRemaining = gameState.totalTime - gameState.timeBoost;
+            const minutes = Math.floor(timeRemaining / 60);
+            const seconds = timeRemaining % 60;
+            const waktuTersisa = `${minutes}:${seconds.toString().padStart(2, '0')}`;
+
+            // Data yang akan dikirim
+            const data = {
+                nama: userName,
+                sekolah: userSchool,
+                gameType: "Game Balapan Mobil - Tebak Gambar",
+                kataTerjawab: `${gameState.score} / 8`,
+                waktuTersisa: waktuTersisa,
+                percepatan: `${gameState.timeBoost} detik`
+            };
+
+            try {
+                await fetch(GAME_SCRIPT_URL, {
+                    method: "POST",
+                    mode: "no-cors",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(data)
+                });
+                console.log("✅ Skor game berhasil dikirim ke Google Sheets");
+                console.log("   Data:", data);
+            } catch (error) {
+                console.error("❌ Gagal mengirim skor:", error);
+            }
+        }
+
+        // ========================================
+        // GAME SCORE TRACKING (DASHBOARD INTEGRATION)
+        // ========================================
+        function getGameScore() {
+            return parseInt(localStorage.getItem('total_game_score') || '0');
+        }
+
+        function addGameScore(points) {
+            const current = getGameScore();
+            const newScore = current + points;
+            localStorage.setItem('total_game_score', newScore.toString());
+        }
+
+        // ========================================
+        // TEXT-TO-SPEECH SYSTEM
+        // ========================================
+        let currentSpeech = null;
+
+        // Fungsi untuk stop suara yang sedang berjalan
+        function stopCurrentSpeech() {
+            if (currentSpeech) {
+                window.speechSynthesis.cancel();
+                currentSpeech = null;
+            }
+        }
+
+        // Fungsi untuk speak dengan suara perempuan Indonesia
+        function speak(text) {
+            stopCurrentSpeech(); // Stop suara sebelumnya
+
+            currentSpeech = new SpeechSynthesisUtterance(text);
+            currentSpeech.lang = 'id-ID';
+            currentSpeech.rate = 0.9;
+            currentSpeech.pitch = 1.1;
+
+            // Coba cari suara perempuan Indonesia
+            const voices = window.speechSynthesis.getVoices();
+            const femaleIndonesian = voices.find(voice =>
+                voice.lang.includes('id') && voice.name.toLowerCase().includes('female')
+            ) || voices.find(voice => voice.lang.includes('id'));
+
+            if (femaleIndonesian) {
+                currentSpeech.voice = femaleIndonesian;
+            }
+
+            currentSpeech.onend = () => {
+                currentSpeech = null;
+            };
+
+            window.speechSynthesis.speak(currentSpeech);
+        }
+
+        // Fungsi untuk membaca instruksi game
+        function speakGameInstructions() {
+            speak("Selamat datang di Game Balapan Mobil. Pilih gambar yang sesuai dengan kata yang muncul. Jika benar, mobil kamu akan melaju cepat dan dapat 10 poin. Ayo balapan!");
+        }
+
+        // Fungsi untuk membaca nama pilihan
+        function speakAnswerName(text) {
+            speak(text);
+        }
+
+        // Fungsi untuk membaca pesan sukses
+        function speakSuccess() {
+            speak("Selamat! Kamu mendapatkan poin 10");
+        }
+
+        // Fungsi untuk membaca pesan salah
+        function speakTryAgain() {
+            speak("Coba lagi");
+        }
+
+        // Load voices saat halaman dimuat
+        window.speechSynthesis.onvoiceschanged = () => {
+            window.speechSynthesis.getVoices();
+        };
+
+        // ========================================
+        // GAME CODE (EXISTING)
+        // ========================================
+        // Daftar pertanyaan dengan gambar
+        const questionList = [
+            { image: 'https://images2.imgbox.com/bb/86/qXPqZQd4_o.png', text: 'MELUKIS LINGKUNGAN' },
+            { image: 'https://images2.imgbox.com/f9/06/RCOpGslq_o.png', text: 'MERAYAKAN ULANG TAHUN' },
+            { image: 'https://images2.imgbox.com/06/e2/d5IiJpTM_o.png', text: 'MENETAPKAN TUJUAN' },
+            { image: 'https://images2.imgbox.com/a6/00/kbHIMIKG_o.png', text: 'JALAN SANTAI' },
+            { image: 'https://images2.imgbox.com/3a/bd/vvtI4JqQ_o.png', text: 'BERTUKAR PENDAPAT' },
+            { image: 'https://images2.imgbox.com/75/ae/EQ2GaIik_o.png', text: 'MEMECAHKAN MASALAH' },
+            { image: 'https://images2.imgbox.com/1b/2a/X6spX5e7_o.png', text: 'BELAJAR KELOMPOK' },
+            { image: 'https://images2.imgbox.com/38/48/mG09ofCf_o.png', text: 'SALING MEMBANTU' }
+        ];
+
+        // Game State
+        let gameState = {
+            currentQuestion: null,
+            attempts: 3,
+            score: 0,
+            points: 0,
+            totalTime: 600, // 10 menit dalam detik
+            timeBoost: 0,
+            usedQuestions: [],
+            isGameActive: false,
+            timerInterval: null,
+            carPosition: 0
+        };
+
+        // Fungsi untuk mendapatkan pertanyaan baru
+        function getNewQuestion() {
+            if (gameState.usedQuestions.length >= questionList.length) {
+                endGame(true); // Semua pertanyaan selesai
+                return;
+            }
+
+            let availableQuestions = questionList.filter(q => !gameState.usedQuestions.includes(q.text));
+            let randomIndex = Math.floor(Math.random() * availableQuestions.length);
+            gameState.currentQuestion = availableQuestions[randomIndex];
+            gameState.usedQuestions.push(gameState.currentQuestion.text);
+            gameState.attempts = 3;
+
+            // Update UI dengan pertanyaan
+            document.getElementById('question-text-display').textContent = gameState.currentQuestion.text;
+
+            // 🗣️ TTS: Baca kata yang ditanyakan
+            speak(gameState.currentQuestion.text);
+
+            updateAttempts();
+
+            // Render pilihan jawaban
+            renderOptions();
+        }
+
+        // Fungsi untuk render pilihan jawaban
+        function renderOptions() {
+            const grid = document.getElementById('options-grid');
+            grid.innerHTML = '';
+
+            // Acak semua gambar untuk pilihan
+            let shuffled = [...questionList].sort(() => Math.random() - 0.5);
+
+            // Tambahkan option cards
+            shuffled.forEach(option => {
+                const card = document.createElement('div');
+                card.className = 'option-card';
+                card.innerHTML = `
+                    <img src="${option.image}" alt="${option.text}">
+                `;
+                card.onclick = () => {
+                    // 🗣️ TTS: Baca nama pilihan saat diklik
+                    speakAnswerName(option.text);
+                    selectAnswer(option.text);
+                };
+                grid.appendChild(card);
+            });
+        }
+
+        // Fungsi untuk memilih jawaban
+        function selectAnswer(selectedText) {
+            if (!gameState.isGameActive) return;
+
+            if (selectedText === gameState.currentQuestion.text) {
+                // Jawaban benar
+                gameState.score++;
+                gameState.points += 10;
+                gameState.timeBoost += 10; // Bonus 10 detik
+
+                // Show popup
+                showScorePopup(true);
+
+                // ✅ LANGSUNG TAMBAH KE DASHBOARD
+                addGameScore(10);
+
+                // 🗣️ TTS: Pesan sukses
+                speakSuccess();
+
+                // Animasi boost
+                const car = document.getElementById('car');
+                car.classList.add('boost');
+                setTimeout(() => car.classList.remove('boost'), 500);
+
+                // Update UI
+                updateScore();
+                updateBoost();
+                updatePoints();
+
+                // Pertanyaan berikutnya
+                setTimeout(() => getNewQuestion(), 500);
+            } else {
+                // Jawaban salah
+                gameState.attempts--;
+
+                // Show wrong popup
+                showScorePopup(false);
+
+                // 🗣️ TTS: Pesan coba lagi
+                speakTryAgain();
+
+                if (gameState.attempts <= 0) {
+                    // Kesempatan habis, ganti pertanyaan dan perlambatan
+                    gameState.totalTime += 5; // Perlambatan 5 detik
+
+                    // Animasi slow
+                    const car = document.getElementById('car');
+                    car.classList.add('slow');
+                    setTimeout(() => car.classList.remove('slow'), 500);
+
+                    setTimeout(() => getNewQuestion(), 500);
+                } else {
+                    updateAttempts();
+                    alert('Jawaban salah! Coba lagi.');
+                }
+            }
+        }
+
+        // Fungsi untuk update tampilan kesempatan
+        function updateAttempts() {
+            document.getElementById('attempts').textContent = `Kesempatan: ${gameState.attempts} / 3`;
+        }
+
+        // Fungsi untuk update timer
+        function updateTimer() {
+            let timeRemaining = gameState.totalTime - gameState.timeBoost;
+            if (timeRemaining <= 0) {
+                endGame(false); // Waktu habis
+                return;
+            }
+
+            let minutes = Math.floor(timeRemaining / 60);
+            let seconds = timeRemaining % 60;
+            document.getElementById('time-display').textContent =
+                `${minutes}:${seconds.toString().padStart(2, '0')}`;
+
+            // Update posisi mobil
+            updateCarPosition();
+
+            gameState.totalTime--;
+        }
+
+        // Fungsi untuk update posisi mobil
+        function updateCarPosition() {
+            const track = document.querySelector('.track');
+            const car = document.getElementById('car');
+            const trackWidth = track.offsetWidth - 80; // Kurangi margin
+            const totalGameTime = 600; // 10 menit
+            const timeElapsed = 600 - gameState.totalTime + gameState.timeBoost;
+            const progress = Math.min(timeElapsed / totalGameTime, 1);
+            const newPosition = 15 + (trackWidth * progress);
+
+            car.style.left = `${newPosition}px`;
+
+            // Cek apakah mobil sudah sampai finish
+            if (progress >= 1) {
+                endGame(true);
+            }
+        }
+
+        // Fungsi untuk lewati pertanyaan
+        function skipWord() {
+            if (!gameState.isGameActive) return;
+
+            if (confirm('Apakah kamu yakin ingin melewati pertanyaan ini?')) {
+                gameState.totalTime += 5; // Perlambatan 5 detik
+
+                // Animasi slow
+                const car = document.getElementById('car');
+                car.classList.add('slow');
+                setTimeout(() => car.classList.remove('slow'), 500);
+
+                setTimeout(() => getNewQuestion(), 500);
+            }
+        }
+
+        // Fungsi untuk update score
+        function updateScore() {
+            document.getElementById('score-display').textContent = `${gameState.score} / 8`;
+        }
+
+        // Fungsi untuk update boost
+        function updateBoost() {
+            document.getElementById('boost-display').textContent = `${gameState.timeBoost} detik`;
+        }
+
+        // Fungsi untuk update poin
+        function updatePoints() {
+            document.getElementById('points-display').textContent = gameState.points;
+        }
+
+        // Show score popup
+        function showScorePopup(isCorrect) {
+            const popup = document.getElementById('score-popup');
+            const message = document.getElementById('popup-message');
+
+            popup.classList.remove('correct', 'wrong');
+
+            if (isCorrect) {
+                popup.classList.add('correct');
+                message.textContent = '🎉 Benar!';
+            } else {
+                popup.classList.add('wrong');
+                message.textContent = '❌ Coba lagi';
+                popup.querySelector('.score-popup-points').style.display = 'none';
+            }
+
+            popup.style.display = 'block';
+            popup.classList.remove('hide');
+
+            // Auto hide
+            setTimeout(() => {
+                popup.classList.add('hide');
+                setTimeout(() => {
+                    popup.style.display = 'none';
+                    popup.querySelector('.score-popup-points').style.display = 'block';
+                }, 300);
+            }, 1000);
+        }
+
+        // Fungsi untuk memulai game
+        function startGame() {
+            gameState = {
+                currentQuestion: null,
+                attempts: 3,
+                score: 0,
+                points: 0,
+                totalTime: 600,
+                timeBoost: 0,
+                usedQuestions: [],
+                isGameActive: true,
+                timerInterval: null,
+                carPosition: 0
+            };
+
+            // Reset UI
+            updateScore();
+            updateBoost();
+            updatePoints();
+            document.getElementById('car').style.left = '15px';
+
+            // Mulai game
+            getNewQuestion();
+            gameState.timerInterval = setInterval(updateTimer, 1000);
+        }
+
+        // Fungsi untuk mengakhiri game
+        function endGame(completed) {
+            // ✅ KIRIM SKOR KE GOOGLE SHEETS
+            sendRacingGameScore();
+
+            gameState.isGameActive = false;
+            if (gameState.timerInterval) {
+                clearInterval(gameState.timerInterval);
+            }
+
+            const modal = document.getElementById('game-over-modal');
+            const title = document.getElementById('modal-title');
+            const message = document.getElementById('modal-message');
+
+            if (completed) {
+                if (gameState.score === questionList.length) {
+                    title.textContent = '🎉 Selamat! Kamu Menang!';
+                    message.textContent = `Kamu berhasil menyelesaikan semua ${questionList.length} pertanyaan! Waktu boost: ${gameState.timeBoost} detik.`;
+                } else {
+                    title.textContent = '🏁 Mobil Sampai Finish!';
+                    message.textContent = `Permainan selesai! Kamu menjawab ${gameState.score} dari ${questionList.length} pertanyaan. Waktu boost: ${gameState.timeBoost} detik.`;
+                }
+            } else {
+                title.textContent = '⏰ Waktu Habis!';
+                message.textContent = `Permainan selesai! Kamu menjawab ${gameState.score} dari ${questionList.length} pertanyaan. Coba lagi untuk meningkatkan skor!`;
+            }
+
+            modal.style.display = 'flex';
+        }
+
+        // Fungsi untuk restart game
+        function restartGame() {
+            document.getElementById('game-over-modal').style.display = 'none';
+            startGame();
+        }
+
+        // Fungsi untuk kembali
+        function goBack() {
+            window.location.href = 'index.html#game-pilihan';
+        }
+
+        // Mulai game saat halaman dimuat
+        window.onload = () => {
+            // 🎁 BONUS: +10 poin untuk membuka game
+            addGameScore(10);
+            startGame();
+        };
+    </script>
+</body>
+
+</html>
